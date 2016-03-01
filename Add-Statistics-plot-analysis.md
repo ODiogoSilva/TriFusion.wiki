@@ -78,8 +78,8 @@ If the new analysis has multiple plot types (average, species and gene), this in
 
 `args1`, `args2` and `single_gene`: Contain a dictionary with a single element. The key is `"plot_idx"` and the value is the plot index string for that plot type:
 
-- `args1`: Average plot type
-- `args2`: Species plot type
+- `args1`: Species plot type
+- `args2`: Average plot type
 - `single_gene`: Single gene plot type
 
 The plot type that is active, should have `None` as value, since the button will be disabled, except for the `single_gene`
