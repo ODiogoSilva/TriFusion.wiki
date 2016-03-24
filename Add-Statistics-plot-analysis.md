@@ -22,13 +22,10 @@ OptsGrid:
 
 ##### Add the analysis button
 
-First, create an empty class in `data/resources/custom_widgets.py` and in `trifusion.kv` set the attributes for the widget. This widget should be a BoxLayout that will contain two buttons: The button issuing the analysis and a button that opens the help popup. An example follows:
+First, create an empty class in `data/resources/custom_widgets.py` that inherits from `StatsBox` and in `trifusion.kv` set the attributes for the widget. This widget should be a BoxLayout that will contain two buttons: The button issuing the analysis and a button that opens the help popup. An example follows:
 
 ```
 <MyAnalysis>:
-    size_hint_y: None
-    height: 30
-    spacing: 10
     TFButtonOff:
         text: "My analysis"
         on_release:
