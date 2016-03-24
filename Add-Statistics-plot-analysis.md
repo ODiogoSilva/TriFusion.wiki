@@ -60,7 +60,7 @@ Note that the methods are not called. This is only a reference for the bound met
 
 ##### Associate analysis with plotting method
 
-To link the analysis with the corresponding plotting function (which can be chosen from in `base/plotter.py`; New plotting function may be added, if needed), simply add a new element to the `self.stats_plt_method` with the key being the plot index string, and the value a list with the plot bound method as first element, and figure name as second element.
+To link the analysis with the corresponding plotting function (which can be chosen from in `base/plotter.py`; New plotting function may be added, if needed), simply add a new element to the `self.stats_plt_method`, in the `stats_write_plot` function, with the key being the plot index string, and the value a list with the plot bound method as first element, and figure name as second element.
 
 ```
 self.stats_plt_method = {...,
