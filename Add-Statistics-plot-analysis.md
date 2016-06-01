@@ -91,4 +91,8 @@ stats_compliant = {...,
                                    "single_gene": {"plt_idx": "My analysis gn"}}}
 ```
 
+##### Add new plot to TriStats configuration template
+
+Add the plot to the `examples.stats_template.ini` file and the `generate_cfg_template` function in `TriStats.py`. The category and option names defined in the configuration file should then be used as a key tuple for the `func_map` function in `TriStats.py`.
+
 #### And should be done!
