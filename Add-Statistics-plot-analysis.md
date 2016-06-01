@@ -71,7 +71,7 @@ self.stats_plt_method = {...,
 
 ##### Configure triggers between plot types
 
-If the new analysis has multiple plot types (average, species and gene), this information should be added in the `stats_compliant` variable of the `stats_write_plot` method in `TriFusion.py`. An entry for each plot type must be added, to a maximum of three. Each entry should have the plot index string as key and a dictionary as value. This dictionary contains the functions for the three plot types and the active button. The contents of this dictionary are:
+If the new analysis has multiple plot types (average, species and gene), this information should be added in the `stats_compliant` variable defined in `data.resources.stats`. An entry for each plot type must be added, to a maximum of three. Each entry should have the plot index string as key and a dictionary as value. This dictionary contains the functions for the three plot types and the active button. The contents of this dictionary are:
 
 `args1`, `args2` and `single_gene`: Contain a dictionary with a single element. The key is `"plot_idx"` and the value is the plot index string for that plot type:
 
