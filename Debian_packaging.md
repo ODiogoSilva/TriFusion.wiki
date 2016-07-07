@@ -299,3 +299,66 @@ dput ppa:o-diogosilva/TriFusion ../*.changes
 
 Note that this will only upload your source package IF the package has a higher version that the previously uploaded one. If not, `dput` will simply say that the package has already been uploaded, even if you changed the source code.
 If all goes well, `dput` will upload a .dsc, a .tar.gz and a .deb files. As soon as they are uploaded into your PPA, they will be queued for building a publishing, which may take a few minutes. After their publishing, the PPA can be added to your sources.list and you can use apt-get to install your package.
+
+
+### Setting up daily builds
+
+Daily builds are useful when you wish to release a PPA that builds your package on a daily basis IF the target branch of your source code in the GitHub repository changes. This way, users using this PPA will always have the bleeding edge version of your package. This will require you to push your code into the launchpad repository in your account, which can be accomplished with either Git or Bazaar. Here, I will only cover the Git workflow.
+
+Assuming you already have a git repository of your package in your machine, you simply need to add a new remote to Git, so that your code can be pushed to the launchpad repository. One way of doing this, is by editing the `~/.gitconfig` and add these lines:
+
+```
+[url "git+ssh://USER@git.launchpad.net/~USER/+git/"]
+        insteadof = lpme:
+```
+
+In this specific case:
+
+```
+[url "git+ssh://o-diogosilva@git.launchpad.net/~o-diogosilva/+git/"]
+        insteadof = lpme:
+```
+
+This will basically create an alias of the launchpad repository using `lpme`.
+
+Now you'll need to add the remote and you can push your code:
+
+```
+git remote add origin_lp lpme:TriFusion
+git push origin_lp remote
+```
+
+You can check that your code is in the launchpad repository by clicking, in your launchpad page, *Code > View Git repositories*.
+
+Now, the tricky part is how to associate the debian packaging files to your repository. Adding a debian folder to your repository is usually a poor idea, since you are cluttering your repository with packaging files for a specific distribution. A possible solution is to create a second GitHub repository whose only goal is to host packaging files (for debian and other distributions as well). In this case, I created [TriFusion-packager](https://github.com/ODiogoSilva/TriFusion-packager), containing a debian folder with the packaging files. The packaging files in this repository are largely the same as the ones described above, with the exception being the `changelog` file. Since this will be an auto build, it makes little sense to modify the changelog at each building, which is why this file is left with only the bare-bones. In this case:
+
+```
+trifusion (0.5.0-0) stable; urgency=low
+
+  * Auto build
+
+ -- Diogo N Silva (odiogosilva) <o.diogosilva@gmail.com>  Thu, 07 Jul 2016 00:46:26 +0100
+```
+
+The versioning will be later handled by the PPA recipe.
+
+Now that you have the packager repository set up, you'll need to push the code to the launchpad repository using the same commands as above. 
+
+Once both repositories are live in launchpad, you can create a packaging recipe that will handled the source building every day. To create a recipe, go to the repository page of your main package and click *Create packaging recipe*. You'll need to provide a name, which was `trifusion-daily` in this case. If you want to build this source every day (provided that the source code changed) check the *Built daily* check box. I also created a new PPA for this recipe, so that users could use the original PPA for the stable version of my package, and this new PPA if they want to stay in the bleeding edge. Finally, you can select the distribution series you wish to publish your code. 
+
+The final and most important part of creating a recipe is the *Recipe text*. By default, the *recipe text* is:
+
+```
+# git-build-recipe format 0.4 deb-version {debupstream}-0~{revtime}
+lp:~<launchpad_id>/+git/<repo name> master
+```
+
+This will automatically build packages with versions based on the dev version of the upstream package (debupstream) and on the revision time (revtime). However, there is no information on how the control files can be used in this recipe. To accomplish this, we need to add a nest-part command. The final recipe text should look like this:
+
+```
+# git-build-recipe format 0.4 deb-version {debupstream}-0~{time}{date}
+lp:~o-diogosilva/+git/TriFusion master
+nest-part packaging lp:~o-diogosilva/+git/TriFusion-packager debian/daily debian
+```
+
+Here, I'm using the *debupstream*, *time* and *data* variable to keep the versioning unique. In line 2 I'm fetching the source code from the master branch of the launchpad repository. On line 3, I'm merging the debian/daily directory of my TriFusion-packager repository, into my main repository but ONLY during the building. After saving this recipe, you can issue the building process to ensure that everything is running fine.
