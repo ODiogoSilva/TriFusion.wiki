@@ -181,13 +181,15 @@ The rules file ended being simply:
 #!/usr/bin/make -f
 # -*- makefile -*-
 
-DEB_PYTHON_SYSTEM := pysupport
+DEB_PYTHON2_MODULE_PACKAGES := trifusion
 
 include /usr/share/cdbs/1/rules/debhelper.mk
 include /usr/share/cdbs/1/class/python-distutils.mk
 ```
 
 And then the [Makefile](https://github.com/ODiogoSilva/TriFusion/blob/master/Makefile) in my package.
+
+The reason why `DEB_PYTHON2_MODULE_PACKAGES` is set to trifusion, is because CDBS automatically finds all python modules that start with `python-` but ignores everything else. This statement ensures that the package trifusion is processed as a python module, even without the `python-` prefix.
 
 ##### watch
 
