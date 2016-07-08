@@ -6,7 +6,7 @@ If for some reason you have to install everything manually, here are all depende
 
 #### Dependencies
 
-**Note for Linux users**: Most, if not all of these dependencies, may already be present in the oficial repositories of your distribution (e.g. Ubuntu: `sudo apt-get install python-kivy`).
+**Note for Linux users**: Most, if not all of these dependencies, may already be present in the oficial repositories of your distribution (e.g. Ubuntu: `sudo apt-get install python-numpy`).
 
 - `Python2.7` is required to run TriFusion. It should already be present in most Unix operating systems but not on Windows. For Windows users, I recommend installing a python distribution package (such as [Anaconda](https://www.continuum.io/downloads#_windows)) that already comes with several required python libraries.
 
@@ -29,7 +29,7 @@ python setup.py install
 
 ##### Windows
 
-Assuming you have installed [Anaconda](https://www.continuum.io/downloads#_windows) (which automatically install most of the dependencies), you will need to [install kivy](https://kivy.org/docs/installation/installation-windows.html#installation):
+Assuming you have installed [Anaconda](https://www.continuum.io/downloads#_windows) (which automatically installs most of the dependencies), you will need to [install kivy](https://kivy.org/docs/installation/installation-windows.html#installation):
 
 ```
 python -m pip install --upgrade pip wheel setuptools
@@ -38,7 +38,7 @@ python -m pip install kivy.deps.gstreamer --extra-index-url https://kivy.org/dow
 python -m pip install kivy
 ```
 
-Then, [download the latest TriFusion code](https://github.com/ODiogoSilva/TriFusion). Open a command line prompt (or power shell, Anaconda shell) with Administrator priviliges and navigate to TriFusion's directory. Once there run the command:
+Then, [download the latest TriFusion code](https://github.com/ODiogoSilva/TriFusion). Open a command line prompt (or power shell, Anaconda shell) with Administrator priviliges and navigate to TriFusion's directory. Once there, run the command:
 
 `python setup.py install`
 
@@ -62,6 +62,7 @@ Then, [download the latest TriFusion code](https://github.com/ODiogoSilva/TriFus
 - Add one of the following PPAs manually to the sources.list:
         
     **Stable release**: `http://ppa.launchpad.net/o-diogosilva/trifusion/ubuntu trusty main`
+
     **Daily release**: `http://ppa.launchpad.net/o-diogosilva/trifusion/ubuntu trusty main`
 
 - Add the GPG key to your apt keyring:
@@ -70,7 +71,7 @@ Then, [download the latest TriFusion code](https://github.com/ODiogoSilva/TriFus
 
 - Refresh your package list and install TriFusion
 
-    `sudo apt-get update && sudo apt-get install TriFusion`
+    `sudo apt-get update && sudo apt-get install trifusion`
     
 
 #### RPM based distributions (Fedora, OpenSus, RedHat)
@@ -83,10 +84,25 @@ pip install cython==0.23
 pip install kivy
 ```
 
-Then, TriFusion should be installed using the RPM package of the latest release:
+Then, download the latest RPM release of TriFusion and install it as a regular RPM package:
 
 [trifusion-0.4.0.rpm](https://github.com/ODiogoSilva/TriFusion/releases/download/0.4.0/trifusion-0.4.0.rpm)
 
-However, the RPM package is not yet in any repository, which means that it will not receive the updates of the latest version of TriFusion in GitHub. If you wish to stay in the bleeding edge of the development, you can remove ONLY the TriFusion package after installing all the necessary dependencies and then clone the git version of TriFusion to your computer and execute `sudo python setup.py install` whithin TriFusion's directory. 
+Note that the RPM package is not in any repository yet, which means that it will not receive the updates of the latest version of TriFusion in GitHub. However, it's possible to stay in the bleeding edge of the development, by following these steps:
 
-####
+ - After installing the RPM package, which handles most dependencies, remove ONLY the TriFusion package
+
+ - Clone the git repository of TriFusion to your computer
+
+`git clone https://github.com/ODiogoSilva/TriFusion.git`
+
+- In a terminal, navigate to TriFusion's directory and execute:
+
+`sudo python setup.py install`
+
+Since all dependencies are already installed, this will only install TriFusion up to its most recent version. To keep TriFusion up to date afterwards, you'll just need to pull the most recent code and re-install it.
+
+```
+git pull
+sudo python setup.py install --force
+```
