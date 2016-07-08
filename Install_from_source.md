@@ -86,7 +86,7 @@ pip install kivy
 
 Then, download the latest RPM release of TriFusion and install it as a regular RPM package:
 
-[trifusion-0.4.0.rpm](https://github.com/ODiogoSilva/TriFusion/releases/download/0.4.0/trifusion-0.4.0.rpm)
+[trifusion-0.4.0.rpm](https://github.com/ODiogoSilva/TriFusion/releases/download/0.4.0/trifusion-0.4.0-linux.rpm)
 
 Note that the RPM package is not in any repository yet, which means that it will not receive the updates of the latest version of TriFusion in GitHub. However, it's possible to stay in the bleeding edge of the development, by following these steps:
 
