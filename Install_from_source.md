@@ -29,7 +29,7 @@ python setup.py install
 
 ##### Windows
 
-Assuming you have installed [Anaconda](https://www.continuum.io/downloads#_windows) (which automatically installs most of the dependencies), you will need to [install kivy](https://kivy.org/docs/installation/installation-windows.html#installation):
+Assuming you have installed [Anaconda](https://www.continuum.io/downloads#_windows) (which automatically installs most of the dependencies), you will need to [install kivy](https://kivy.org/docs/installation/installation-windows.html#installation) by executing the following commands on a command line prompt:
 
 ```
 python -m pip install --upgrade pip wheel setuptools
@@ -38,7 +38,7 @@ python -m pip install kivy.deps.gstreamer --extra-index-url https://kivy.org/dow
 python -m pip install kivy
 ```
 
-Then, [download the latest TriFusion code](https://github.com/ODiogoSilva/TriFusion). Open a command line prompt (or power shell, Anaconda shell) with Administrator priviliges and navigate to TriFusion's directory. Once there, run the command:
+Then, [download the latest TriFusion code](https://github.com/ODiogoSilva/TriFusion). Open a command line prompt (or power shell, Anaconda shell) with Administrator priviliges and navigate to TriFusion's directory. Once there, run the following command to install TriFusion:
 
 `python setup.py install`
 
@@ -90,7 +90,9 @@ Then, download the latest RPM release of TriFusion and install it as a regular R
 
 Note that the RPM package is not in any repository yet, which means that it will not receive the updates of the latest version of TriFusion in GitHub. However, it's possible to stay in the bleeding edge of the development, by following these steps:
 
- - After installing the RPM package, which handles most dependencies, remove ONLY the TriFusion package
+ - After installing the RPM package remove ONLY the TriFusion package, but leave the dependencies installed. For example, in Fedora24:
+
+ `dnf remove TriFusion`
 
  - Clone the git repository of TriFusion to your computer
 
@@ -100,7 +102,7 @@ Note that the RPM package is not in any repository yet, which means that it will
 
 `sudo python setup.py install`
 
-Since all dependencies are already installed, this will only install TriFusion up to its most recent version. To keep TriFusion up to date afterwards, you'll just need to pull the most recent code and re-install it.
+Since all dependencies are already installed, this will install only the most recent version of TriFusion. To keep TriFusion up to date afterwards, you'll just need to pull the most recent code and re-install it.
 
 ```
 git pull
