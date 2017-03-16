@@ -1,6 +1,6 @@
 ### Installation of TriFusion from source
 
-TriFusion requires several dependencies to properly run. HOWEVER, do not fret. There are package builds available for the most popular distributions [described below](https://github.com/ODiogoSilva/TriFusion/wiki/Install_from_source#using-package-managers-andor-setuptools), which handle all the necessary dependencies for you.
+TriFusion requires several dependencies to properly run. HOWEVER, do not fret. There are package builds available for the most popular distributions [described below](https://github.com/ODiogoSilva/TriFusion/wiki/Install-from-source#using-package-managers-andor-setuptools), which handle all the necessary dependencies for you.
 
 If for some reason you have to install everything manually, here are all dependencies listed with instructions on how to install them.
 
