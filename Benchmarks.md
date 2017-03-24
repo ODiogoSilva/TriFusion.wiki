@@ -14,6 +14,6 @@ Operations showing a :exclamation: symbol are scheduled for re-evaluation and ev
 |*Alignment reading*  |0.8 / **13.7** | 3.4 / **53.6**|6.2 / **86.2** |11.6 / **169.4**|11.5 / **117.8** |1.2 / **10.7** |10.0 / **3.3**    |
 |**Main operations**| | | | | |
 |*Conversion (nexus)*| 0.9 / **0.4** |10.8 / **0.7** |12.5 / **0.5**|16.8 / **0.4** |98.9 / **1.7** |0.8 **13.2**|1.0 / **17.3**    |
-|*Conversion (interleave)*|0.8 / **0.8**|11.6 / **1.3**|15.6 / **1.4** |26.4 / **2.2**|487.9 :exclamation:|4.9|4.8|
+|*Conversion (interleave)*|0.8 / **0.8**|11.6 / **1.3**|15.6 / **1.4** |26.4 / **2.2**|487.9:exclamation:/ **1.7**| 4.9 / **10.7**|4.8 / **21.6**|
 
 ##
