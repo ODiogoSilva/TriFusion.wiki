@@ -115,8 +115,8 @@ There are three [AUR](https://aur.archlinux.org/) packages for TriFusion:
 
 [TriFusion](https://aur.archlinux.org/packages/trifusion/) - The latest version of TriFusion, based on source code.
 
-[TriFusion-bin](https://aur.archlinux.org/packages/trifusion-bin/) - Theatest version of TriFusion. Installs a large binary package, but does not require dependencies to be installed, as all the necessary libs are bundled with the distributed binary.
+[TriFusion-bin](https://aur.archlinux.org/packages/trifusion-bin/) - The latest version of TriFusion. Installs a large binary package, but does not require dependencies to be installed, as all the necessary libs are bundled with the distributed binary.
 
 [TriFusion-git](https://aur.archlinux.org/packages/trifusion-git/) - The bleeding edge version directly from git. Requires dependencies to be installed, as it is also source code based.
 
-Just use any [AUR helper](https://wiki.archlinux.org/index.php/AUR_helpers) to handle the packages for you, or download the PKGBUILD you require and use makepkg.
+Just use any [AUR helper](https://wiki.archlinux.org/index.php/AUR_helpers) to handle the packages for you, or download the PKGBUILD you require and use `makepkg`.
