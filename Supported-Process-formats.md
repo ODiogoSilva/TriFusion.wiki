@@ -1,5 +1,7 @@
 List of the supported input and output formats for the Process module of TriFusion
 
+Want additional formats? [Request it as a new feature!](https://github.com/ODiogoSilva/TriFusion/issues)
+
 # Supported input formats
 
 - Fasta
