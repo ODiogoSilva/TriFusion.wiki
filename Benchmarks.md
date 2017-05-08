@@ -1,5 +1,8 @@
 ## Time (seconds) / RAM (Mb) benchmarks for TriFusion
 
+These benchmarks were clocked with the CLI version of TriFsion for the Process module (`TriSeq`). The  GUI version can be a bit slower. 
+
+Hardware: Intel i7-7500 @ 2.70Ghz - HD620 - NVMe SSD
 
 | | DS1                                | DS2        | DS3         | DS4          | DS5           | DS6          | DS7          | DS8                 | DS9                | DS10          |     
 |:----------------------------------:|:----------:|:-----------:|:------------:|:-------------:|:------------:|:------------:|:-------------------:|:------------------:|:-------------:|:-------------:| 
