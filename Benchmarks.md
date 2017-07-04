@@ -1,6 +1,6 @@
 ## Time (seconds) / RAM (Mb) benchmarks for TriFusion
 
-These benchmarks were clocked with the CLI version of TriFsion for the Process module (`TriSeq`). The  GUI version can be a bit slower. 
+These benchmarks were clocked with the CLI version of TriFusion for the Process module (`TriSeq`) on a Linux machine. The  GUI version can be a bit slower. 
 
 Hardware: Intel i7-7500 @ 2.70Ghz - HD620 - NVMe SSD
 
