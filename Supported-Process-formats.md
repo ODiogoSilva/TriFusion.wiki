@@ -20,3 +20,4 @@ Want additional formats? [Request it as a new feature!](https://github.com/ODiog
 - Stockholm (*.stockholm)
 - GPhoCS (*\_gphocs.txt)
 - IMa2 input (*\_ima2.fas)
+- Snapp (*\_snapp.nex)
