@@ -26,7 +26,7 @@ Guidelines for the installation of TriFusion from source across operating system
 
 - Install TriFusion:
 
-    `sudo apt-get install trifusio`
+    `sudo apt-get install trifusion`
 
 ## Ubuntu (Via `pip`)
 
