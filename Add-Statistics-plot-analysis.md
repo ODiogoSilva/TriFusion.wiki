@@ -91,6 +91,19 @@ stats_compliant = {...,
                                    "single_gene": {"plt_idx": "My analysis gn"}}}
 ```
 
+##### Remove sliding window plots from fast-switch
+
+Sliding window plots associated with "Single gene" analysis are usually bound to be removed at the end, instead of storing every plot with different sliding window options. To remove a plot from the fast-switch system add
+the `plt_idx` and plot file name to the `gene_specific` dictionary in the `stats_show_plot` method. 
+
+```
+gene_specific = {...,
+                 "My analysis": "my_analysis_gn.png"}
+
+```
+
+
+
 ##### Add new plot to TriStats configuration template
 
 Add the plot to the `examples.stats_template.ini` file and the `generate_cfg_template` function in `TriStats.py`. The category and option names defined in the configuration file should then be used as a key tuple for the `func_map` function in `TriStats.py`.
